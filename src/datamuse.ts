@@ -1,0 +1,68 @@
+import z from "zod";
+
+const DatamuseResponseSchema = z.array(
+	z.object({
+		word: z.string(),
+		score: z.number(),
+		tags: z.array(z.string()).optional(),
+		defs: z.array(z.string()).optional(),
+		numSyllables: z.number().optional(),
+		defHeadword: z.string().optional(),
+	})
+)
+
+async function fetchDatamuse(url: URL) {
+	const response = await fetch(url)
+	if (!response.ok) {
+		throw new Error(response.statusText)
+	}
+
+	return DatamuseResponseSchema.parse(await response.json())
+}
+
+export type DatamuseResponse = z.output<typeof DatamuseResponseSchema>
+
+const cache = new Map<string, Promise<DatamuseResponse>>()
+
+export type DatamuseQuery = {
+	meaningLike?: string,
+	soundsLike?: string,
+	speltLike?: string,
+	max?: number,
+	metadata?: {
+		definitions?: true,
+		parts?: true,
+		syllables?: true,
+		pronunciation?: true,
+		frequency?: true,
+	}
+}
+
+const datamuseSearchParams = (query: DatamuseQuery) => new URLSearchParams([
+	...(query.meaningLike ? [['ml', query.meaningLike]] : []),
+	...(query.soundsLike ? [['sl', query.soundsLike]] : []),
+	...(query.speltLike ? [['sp', query.speltLike]] : []),
+	...(query.max ? [['max', query.max.toString()]] : []),
+	...(query.metadata ? [['md', [
+		...(query.metadata.definitions ? ['d'] : []),
+		...(query.metadata.parts ? ['p'] : []),
+		...(query.metadata.syllables ? ['s'] : []),
+		...(query.metadata.pronunciation ? ['r'] : []),
+		...(query.metadata.frequency ? ['f'] : []),
+	].join('')]] : []),
+])
+
+export default function (query: DatamuseQuery) {
+	const search = datamuseSearchParams(query)
+	const url = new URL('/words', 'https://api.datamuse.com')
+	url.search = search.toString()
+
+	if (cache.has(url.toString())) {
+		return cache.get(url.toString())
+	}
+
+	const promise = fetchDatamuse(url)
+	cache.set(url.toString(), promise)
+
+	return promise
+}
