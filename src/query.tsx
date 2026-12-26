@@ -19,10 +19,11 @@ export const Query = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => D
 	}, [length, pattern, setQuery])
 
 	return <div className='flex gap-4'>
-		<InputOTP maxLength={length} onChange={setPattern} value={pattern} name='pattern' id='pattern' className='w-auto'>
+		<InputOTP maxLength={length} onChange={setPattern} value={pattern} name='pattern' id='pattern' className='w-auto' autoComplete='off'>
 			{Array.from({ length }, (_, i) => <InputOTP.Slot className='border border-gray-200' index={i} key={i} />)}
 		</InputOTP>
-		<ButtonGroup size='sm' variant='outline' className='ml-auto'>
+		<Label className='ml-auto self-center'>{length} letters</Label>
+		<ButtonGroup size='sm' variant='outline'>
 			<Button
 				isIconOnly
 				onClick={() => setLength(l => Math.max(3, l - 1))}
