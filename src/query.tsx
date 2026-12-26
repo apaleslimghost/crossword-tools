@@ -1,28 +1,39 @@
-import { startTransition, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 import './index.css'
-import { InputOTP, NumberField } from '@heroui/react'
+import { Button, ButtonGroup, InputOTP, Label, NumberField } from '@heroui/react'
 import type { DatamuseQuery } from './datamuse'
 
 export const Query = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {
 	const [length, setLength] = useState(7)
+	const [pattern, setPattern] = useState('')
 
-	return <div className='flex'>
-		<NumberField onChange={setLength} minValue={3} maxValue={15} defaultValue={7}>
-			<NumberField.Group>
-				<NumberField.DecrementButton />
-				<NumberField.Input />
-				<NumberField.IncrementButton />
-			</NumberField.Group>
-		</NumberField>
-		<InputOTP maxLength={length} onChange={value => {
-			startTransition(() => {
-				setQuery(q => ({
-					...q,
-					speltLike: value.replaceAll(/\s/g, '?').padEnd(length, '?')
-				}))
-			})
-		}}>
-			{Array.from({ length }, (_, i) => <InputOTP.Slot index={i} key={i} />)}
+	useEffect(() => {
+		startTransition(() => {
+			setQuery(q => ({
+				...q,
+				speltLike: pattern.replaceAll(/\s/g, '?').padEnd(length, '?').slice(0, length)
+			}))
+		})
+	}, [length, pattern, setQuery])
+
+	return <div className='flex gap-4'>
+		<InputOTP maxLength={length} onChange={setPattern} value={pattern} name='pattern' id='pattern' className='w-auto'>
+			{Array.from({ length }, (_, i) => <InputOTP.Slot className='border border-gray-200' index={i} key={i} />)}
 		</InputOTP>
+		<ButtonGroup size='sm' variant='outline' className='ml-auto'>
+			<Button
+				isIconOnly
+				onClick={() => setLength(l => Math.max(3, l - 1))}
+				isDisabled={length === 3}
+			>-</Button>
+			<Button
+				isIconOnly
+				onClick={() => setLength(l => Math.min(15, l + 1))}
+				isDisabled={length === 15}
+			>
+				<ButtonGroup.Separator />
+				+
+			</Button>
+		</ButtonGroup>
 	</div>
 }

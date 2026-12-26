@@ -1,15 +1,34 @@
 import z from "zod";
 
+const DatamuseWordSchema = z.object({
+	word: z.string(),
+	score: z.number(),
+	tags: z.array(z.string()).optional(),
+	defs: z.array(z.string()).optional(),
+	numSyllables: z.number().optional(),
+	defHeadword: z.string().optional(),
+})
+
 const DatamuseResponseSchema = z.array(
-	z.object({
-		word: z.string(),
-		score: z.number(),
-		tags: z.array(z.string()).optional(),
-		defs: z.array(z.string()).optional(),
-		numSyllables: z.number().optional(),
-		defHeadword: z.string().optional(),
-	})
+	DatamuseWordSchema
 )
+
+const getFrequencyFromTags = (tags: string[]) => {
+	const raw = tags.find(t => t.startsWith('f:'))
+	if (raw) {
+		return parseFloat(raw.split(':')[1])
+	}
+
+	throw new Error(`no frequency metadata found ${tags}`)
+}
+
+const formatResult = (result: z.output<typeof DatamuseWordSchema>) => ({
+	word: result.word,
+	score: result.score,
+	frequency: getFrequencyFromTags(result.tags ?? [])
+})
+
+type FormattedDatamuseResults = (ReturnType<typeof formatResult>)[]
 
 async function fetchDatamuse(url: URL) {
 	const response = await fetch(url)
@@ -17,12 +36,12 @@ async function fetchDatamuse(url: URL) {
 		throw new Error(response.statusText)
 	}
 
-	return DatamuseResponseSchema.parse(await response.json())
+	return DatamuseResponseSchema.parse(await response.json()).map(formatResult)
 }
 
 export type DatamuseResponse = z.output<typeof DatamuseResponseSchema>
 
-const cache = new Map<string, Promise<DatamuseResponse>>()
+const cache = new Map<string, Promise<FormattedDatamuseResults>>()
 
 export type DatamuseQuery = {
 	meaningLike?: string,
