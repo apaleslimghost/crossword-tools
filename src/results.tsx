@@ -45,6 +45,7 @@ export const Results = ({ query }: { query: DatamuseQuery }) => {
 				{results.map(result => {
 					const scoreRange = (result[sort] - minScore) / (maxScore - minScore)
 					return <Tag key={result.word} className={[
+						'cursor-auto',
 						scoreRange > 0.75 ? 'bg-emerald-700' :
 							scoreRange > 0.50 ? 'bg-emerald-500' :
 								scoreRange > 0.25 ? 'bg-emerald-300' :
