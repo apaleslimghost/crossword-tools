@@ -12,8 +12,10 @@ export const App = () => {
 			<Query setQuery={setQuery} />
 		</Surface>
 
-		<Suspense fallback={'loading'}>
-			<Results query={query} />
-		</Suspense>
+		{Object.keys(query).length > 0 &&
+			<Suspense fallback={'loading'}>
+				<Results query={query} />
+			</Suspense>
+		}
 	</div>
 }
