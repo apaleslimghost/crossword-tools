@@ -15,6 +15,7 @@ export const Results = ({ query }: { query: DatamuseQuery }) => {
 		}
 	}))
 		.filter(w => w.definitions.length)
+		.filter(w => !w.word.match(/\W|\d/))
 		.toSorted((a, b) => b[sort] - a[sort])
 
 	const maxScore = Math.max(...results.map(r => r[sort]))
