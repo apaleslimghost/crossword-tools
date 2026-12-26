@@ -10,9 +10,12 @@ export const Results = ({ query }: { query: DatamuseQuery }) => {
 		max: 1000,
 		metadata: {
 			...query.metadata,
-			frequency: true
+			frequency: true,
+			definitions: true
 		}
-	})).toSorted((a, b) => b[sort] - a[sort])
+	}))
+		.filter(w => w.definitions.length)
+		.toSorted((a, b) => b[sort] - a[sort])
 
 	const maxScore = Math.max(...results.map(r => r[sort]))
 	const minScore = Math.min(...results.map(r => r[sort]))

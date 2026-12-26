@@ -25,7 +25,8 @@ const getFrequencyFromTags = (tags: string[]) => {
 const formatResult = (result: z.output<typeof DatamuseWordSchema>) => ({
 	word: result.word,
 	score: result.score,
-	frequency: getFrequencyFromTags(result.tags ?? [])
+	frequency: getFrequencyFromTags(result.tags ?? []),
+	definitions: result.defs ?? []
 })
 
 type FormattedDatamuseResults = (ReturnType<typeof formatResult>)[]
