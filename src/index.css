@@ -1,5 +1,19 @@
 @import "tailwindcss";
+@import "@fontsource/iosevka-aile/400.css";
+@import "@fontsource/iosevka-aile/400-italic.css";
+@import "@fontsource/iosevka-aile/900.css";
+@import "@fontsource/iosevka-aile/900-italic.css";
 @import "@heroui/styles";
+
+@theme {
+	--font-sans: 'Iosevka Aile', sans-serif;
+	--tracking-normal: -0.05em;
+	--tracking-tight: -0.075em;
+}
+
+body {
+	letter-spacing: -0.05em;
+}
 
 .icon {
 	width: 1em;
