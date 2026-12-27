@@ -3,6 +3,7 @@ import { useState } from "react"
 import type { DatamuseQuery } from "./datamuse"
 import { Surface, Typography } from "@heroui/react"
 import { ResultsWrapper } from "./result-wrapper"
+import { Constraints } from "./constraints"
 
 export const App = () => {
 	const [query, setQuery] = useState<DatamuseQuery>({})
@@ -14,7 +15,7 @@ export const App = () => {
 		</header>
 
 		<Surface className='rounded-3xl shadow p-4'>
-			<Query setQuery={setQuery} />
+			<Constraints setQuery={setQuery} />
 		</Surface>
 
 		{Object.keys(query).length > 0 &&
