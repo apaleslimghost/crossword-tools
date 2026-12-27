@@ -1,6 +1,6 @@
 import { startTransition, useEffect, useState } from 'react'
 import './index.css'
-import { Button, ButtonGroup, InputOTP, Label, NumberField } from '@heroui/react'
+import { Button, ButtonGroup, InputOTP, Label } from '@heroui/react'
 import type { DatamuseQuery } from './datamuse'
 
 export const Query = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {

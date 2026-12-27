@@ -1,6 +1,5 @@
 import { Query } from "./query"
-import { Results } from "./results"
-import { Suspense, useState } from "react"
+import { useState } from "react"
 import type { DatamuseQuery } from "./datamuse"
 import { Surface, Typography } from "@heroui/react"
 import { ResultsWrapper } from "./result-wrapper"
