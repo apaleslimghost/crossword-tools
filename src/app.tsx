@@ -9,7 +9,10 @@ export const App = () => {
 
 	return <div className='max-w-5xl mx-auto py-8 flex flex-col gap-8'>
 		<header>
-			<Typography.Heading>kara's crossword tools</Typography.Heading>
+			<Typography.Heading>
+				<img src="/favicon.svg" className="inline-block align-top mr-1" alt='' />
+				kara's crossword tools
+			</Typography.Heading>
 			<Typography color="muted">no ads, no slop, results from <a className='text-sky-500 underline' rel='noopener nofollow' target='_blank' href="https://www.datamuse.com/api/">Datamuse API</a>, you're welcome</Typography>
 		</header>
 
