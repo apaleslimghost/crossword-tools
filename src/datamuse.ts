@@ -44,19 +44,21 @@ export type DatamuseResponse = z.output<typeof DatamuseResponseSchema>
 
 const cache = new Map<string, Promise<FormattedDatamuseResults>>()
 
-export type DatamuseQuery = {
-	meaningLike?: string,
-	soundsLike?: string,
-	speltLike?: string,
-	max?: number,
-	metadata?: {
-		definitions?: true,
-		parts?: true,
-		syllables?: true,
-		pronunciation?: true,
-		frequency?: true,
-	}
-}
+export const DatamuseQuerySchema = z.object({
+	meaningLike: z.string().optional(),
+	soundsLike: z.string().optional(),
+	speltLike: z.string().optional(),
+	max: z.number().optional(),
+	metadata: z.object({
+		definition: z.literal(true).optional(),
+		parts: z.literal(true).optional(),
+		syllables: z.literal(true).optional(),
+		pronunciation: z.literal(true).optional(),
+		frequency: z.literal(true).optional(),
+	}).optional()
+})
+
+export type DatamuseQuery = z.output<typeof DatamuseQuerySchema>
 
 const datamuseSearchParams = (query: DatamuseQuery) => new URLSearchParams([
 	...(query.meaningLike ? [['ml', query.meaningLike]] : []),

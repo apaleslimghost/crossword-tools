@@ -5,6 +5,7 @@ import type { DatamuseQuery } from "./datamuse"
 import { Synonym } from "./synonym"
 import { Homophone } from "./homophone"
 import { Icon, type IconName } from "./icon"
+import { parseAsNativeArrayOf, parseAsStringLiteral, useQueryState } from "nuqs"
 
 const constraintTypes = {
 	pattern: {
@@ -27,8 +28,10 @@ const constraintTypes = {
 type ConstraintTypes = typeof constraintTypes
 type ConstraintKeys = keyof ConstraintTypes
 
+const constraintKeys = Object.keys(constraintTypes) as ConstraintKeys[]
+
 export const Constraints = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {
-	const [constraints, setConstraints] = useState<ConstraintKeys[]>([])
+	const [constraints, setConstraints] = useQueryState('constraints', parseAsNativeArrayOf(parseAsStringLiteral(constraintKeys)))
 
 	return <table className="w-full border-separate border-spacing-2">
 		<tbody>

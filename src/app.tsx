@@ -1,11 +1,12 @@
 import { useState } from "react"
-import type { DatamuseQuery } from "./datamuse"
+import { DatamuseQuerySchema, type DatamuseQuery } from "./datamuse"
 import { Surface, Typography } from "@heroui/react"
 import { ResultsWrapper } from "./result-wrapper"
 import { Constraints } from "./constraints"
+import { parseAsJson, useQueryState } from "nuqs"
 
 export const App = () => {
-	const [query, setQuery] = useState<DatamuseQuery>({})
+	const [query, setQuery] = useQueryState('query', parseAsJson(DatamuseQuerySchema).withDefault({}))
 
 	return <div className='max-w-5xl mx-auto py-8 flex flex-col gap-8'>
 		<header>
