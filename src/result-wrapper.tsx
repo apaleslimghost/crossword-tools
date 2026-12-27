@@ -3,9 +3,12 @@ import type { DatamuseQuery } from "./datamuse";
 import { Results } from "./results";
 import { Skeleton, Tabs, Typography } from "@heroui/react";
 import { Icon } from "./icon";
+import { parseAsStringLiteral, useQueryState } from "nuqs";
+
+const sorts = ['score', 'frequency'] as const
 
 export const ResultsWrapper = ({ query }: { query: DatamuseQuery }) => {
-	const [sort, setSort] = useState<'score' | 'frequency'>('score')
+	const [sort, setSort] = useQueryState('sort', parseAsStringLiteral(sorts))
 	return <div className='flex flex-col gap-4'>
 		<div className='flex gap-4'>
 			<Tabs onSelectionChange={k => {
