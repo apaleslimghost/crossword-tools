@@ -2,6 +2,7 @@ import { startTransition, useEffect, useState } from 'react'
 import './index.css'
 import { Button, ButtonGroup, InputOTP, Label } from '@heroui/react'
 import type { DatamuseQuery } from './datamuse'
+import { Icon } from './icon'
 
 export const Pattern = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {
 	const [length, setLength] = useState(7)
@@ -42,14 +43,16 @@ export const Pattern = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) =>
 				isIconOnly
 				onClick={() => setLength(l => Math.max(3, l - 1))}
 				isDisabled={length === 3}
-			>-</Button>
+			>
+				<Icon icon='MinusSign' />
+			</Button>
 			<Button
 				isIconOnly
 				onClick={() => setLength(l => Math.min(15, l + 1))}
 				isDisabled={length === 15}
 			>
 				<ButtonGroup.Separator />
-				+
+				<Icon icon='PlusSign' />
 			</Button>
 		</ButtonGroup>
 	</div>

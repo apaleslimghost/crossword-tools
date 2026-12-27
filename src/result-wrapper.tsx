@@ -2,6 +2,7 @@ import { Suspense, useState } from "react";
 import type { DatamuseQuery } from "./datamuse";
 import { Results } from "./results";
 import { Skeleton, Tabs } from "@heroui/react";
+import { Icon } from "./icon";
 
 export const ResultsWrapper = ({ query }: { query: DatamuseQuery }) => {
 	const [sort, setSort] = useState<'score' | 'frequency'>('score')
@@ -14,10 +15,12 @@ export const ResultsWrapper = ({ query }: { query: DatamuseQuery }) => {
 			<Tabs.ListContainer>
 				<Tabs.List>
 					<Tabs.Tab id='score'>
+						<Icon className='mr-1' icon='SortByDown02' />
 						Relevance
 						<Tabs.Indicator />
 					</Tabs.Tab>
 					<Tabs.Tab id='frequency'>
+						<Icon className='mr-1' icon='SortingOneNine' />
 						Frequency
 						<Tabs.Indicator />
 					</Tabs.Tab>

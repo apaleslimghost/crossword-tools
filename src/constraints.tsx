@@ -4,21 +4,25 @@ import { Pattern } from "./pattern"
 import type { DatamuseQuery } from "./datamuse"
 import { Synonym } from "./synonym"
 import { Homophone } from "./homophone"
+import { Icon, type IconName } from "./icon"
 
 const constraintTypes = {
 	pattern: {
 		label: 'Letter pattern',
-		component: Pattern
+		component: Pattern,
+		icon: 'TextSquare'
 	},
 	synonym: {
 		label: 'Meaning like',
-		component: Synonym
+		component: Synonym,
+		icon: 'ApproximatelyEqual'
 	},
 	homophone: {
 		label: 'Sounds like',
-		component: Homophone
+		component: Homophone,
+		icon: 'Speech'
 	}
-}
+} satisfies Record<string, { label: string, component: React.ComponentType, icon: IconName }>
 
 type ConstraintTypes = typeof constraintTypes
 type ConstraintKeys = keyof ConstraintTypes
@@ -32,7 +36,10 @@ export const Constraints = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery
 				const constraint = constraintTypes[key]
 				return <tr key={key}>
 					<td>
-						<Label>{constraint.label}</Label>
+						<Icon className='inline mr-1' icon={constraint.icon} />
+						<Label>
+							{constraint.label}
+						</Label>
 					</td>
 					<td>
 						<constraint.component setQuery={setQuery} />
@@ -40,7 +47,9 @@ export const Constraints = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery
 					<td className='w-8'>
 						<Popover>
 							<Popover.Trigger>
-								<Button size='sm' isIconOnly variant="danger-soft">×</Button>
+								<Button size='sm' isIconOnly variant="danger-soft">
+									<Icon icon='Delete' />
+								</Button>
 							</Popover.Trigger>
 							<Popover.Content>
 								<Popover.Dialog>
@@ -65,6 +74,7 @@ export const Constraints = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery
 							<Dropdown.Popover>
 								<Dropdown.Menu onAction={key => setConstraints(c => [...c, key as ConstraintKeys])}>
 									{Object.entries(constraintTypes).map(([key, type]) => <Dropdown.Item id={key} key={key} isDisabled={constraints.includes(key as ConstraintKeys)}>
+										<Icon icon={type.icon} />
 										<Label>{type.label}</Label>
 									</Dropdown.Item>)}
 								</Dropdown.Menu>
