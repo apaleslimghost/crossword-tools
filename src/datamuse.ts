@@ -78,7 +78,7 @@ export default function (query: DatamuseQuery) {
 	url.search = search.toString()
 
 	if (cache.has(url.toString())) {
-		return cache.get(url.toString())
+		return cache.get(url.toString())!
 	}
 
 	const promise = fetchDatamuse(url)

@@ -64,7 +64,7 @@ export const Constraints = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery
 							<Button>Add constraint</Button>
 							<Dropdown.Popover>
 								<Dropdown.Menu onAction={key => setConstraints(c => [...c, key as ConstraintKeys])}>
-									{Object.entries(constraintTypes).map(([key, type]: [ConstraintKeys, ConstraintTypes[ConstraintKeys]]) => <Dropdown.Item id={key} key={key} isDisabled={constraints.includes(key)}>
+									{Object.entries(constraintTypes).map(([key, type]) => <Dropdown.Item id={key} key={key} isDisabled={constraints.includes(key as ConstraintKeys)}>
 										<Label>{type.label}</Label>
 									</Dropdown.Item>)}
 								</Dropdown.Menu>
