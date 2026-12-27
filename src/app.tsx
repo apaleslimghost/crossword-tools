@@ -3,6 +3,7 @@ import { Results } from "./results"
 import { Suspense, useState } from "react"
 import type { DatamuseQuery } from "./datamuse"
 import { Surface, Typography } from "@heroui/react"
+import { ResultsWrapper } from "./result-wrapper"
 
 export const App = () => {
 	const [query, setQuery] = useState<DatamuseQuery>({})
@@ -18,9 +19,7 @@ export const App = () => {
 		</Surface>
 
 		{Object.keys(query).length > 0 &&
-			<Suspense fallback={'loading'}>
-				<Results query={query} />
-			</Suspense>
+			<ResultsWrapper query={query} />
 		}
 	</div>
 }

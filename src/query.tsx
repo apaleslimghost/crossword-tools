@@ -8,14 +8,21 @@ export const Query = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => D
 	const [pattern, setPattern] = useState('')
 
 	useEffect(() => {
-		if (pattern) {
-			startTransition(() => {
+		startTransition(() => {
+			const normalisedPattern = pattern.slice(0, length).trim()
+
+			if (normalisedPattern) {
 				setQuery(q => ({
 					...q,
-					speltLike: pattern.replaceAll(/\s/g, '?').padEnd(length, '?').slice(0, length)
+					speltLike: normalisedPattern.replaceAll(/\s/g, '?').padEnd(length, '?')
 				}))
-			})
-		}
+			} else {
+				setQuery(q => {
+					delete q.speltLike
+					return { ...q }
+				})
+			}
+		})
 	}, [length, pattern, setQuery])
 
 	return <div className='flex gap-4'>
