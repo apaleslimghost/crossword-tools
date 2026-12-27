@@ -23,6 +23,13 @@ export const Pattern = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) =>
 				})
 			}
 		})
+
+		return () => {
+			setQuery(q => {
+				delete q.speltLike
+				return { ...q }
+			})
+		}
 	}, [length, pattern, setQuery])
 
 	return <div className='flex gap-4'>
