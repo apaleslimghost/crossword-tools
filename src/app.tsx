@@ -1,4 +1,4 @@
-import { Query } from "./query"
+import { Pattern } from "./pattern"
 import { useState } from "react"
 import type { DatamuseQuery } from "./datamuse"
 import { Surface, Typography } from "@heroui/react"

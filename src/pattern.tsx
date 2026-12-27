@@ -3,7 +3,7 @@ import './index.css'
 import { Button, ButtonGroup, InputOTP, Label } from '@heroui/react'
 import type { DatamuseQuery } from './datamuse'
 
-export const Query = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {
+export const Pattern = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) => DatamuseQuery) => void }) => {
 	const [length, setLength] = useState(7)
 	const [pattern, setPattern] = useState('')
 

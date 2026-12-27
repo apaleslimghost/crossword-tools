@@ -1,12 +1,12 @@
 import { Button, Dropdown, Label } from "@heroui/react"
 import { useState } from "react"
-import { Query } from "./query"
+import { Pattern } from "./pattern"
 import type { DatamuseQuery } from "./datamuse"
 
 const constraintTypes = {
 	pattern: {
 		label: 'Letter pattern',
-		component: Query
+		component: Pattern
 	}
 }
 
