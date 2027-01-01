@@ -10,7 +10,7 @@ export const Pattern = ({ setQuery }: { setQuery: (setter: (q: DatamuseQuery) =>
 
 	useEffect(() => {
 		startTransition(() => {
-			const normalisedPattern = pattern.slice(0, length).trim()
+			const normalisedPattern = pattern.slice(0, length).trimEnd()
 
 			if (normalisedPattern) {
 				setQuery(q => ({
